@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+</head>
+<body>
+
+  <% if (unlocked) { %>
+
+    <h1>Welcome to Admin Room!</h1>
+    <h2>Message Management</h2>
+
+    <% messages.forEach(({ id, message, username, created_at }) => { %>
+
+      <div>
+        <p><strong>Message:</strong> <%= message %></p>
+        <p><strong>Author:</strong> <%= username %></p>
+        <p><strong>Date:</strong> <%= created_at.toLocaleString() %></p>
+
+        <form
+          action="/admin-room/messages/<%= id %>/delete"
+          method="POST"
+        >
+          <button type="submit">Delete Message</button>
+        </form>
+
+        <hr>
+      </div>
+
+    <% }) %>
+
+  <% } else { %>
+
+    <h1>Admin Room</h1>
+    <p>Enter your admin code to continue.</p>
+
+    <form action="/admin-room" method="POST">
+      <label for="adminCode">Admin Code:</label>
+      <input
+        type="password"
+        name="adminCode"
+        id="adminCode"
+        required
+      >
+
+      <button type="submit">Enter</button>
+    </form>
+
+    <% if (error) { %>
+      <p style="color: red;"><%= error %></p>
+    <% } %>
+
+  <% } %>
+
+  <p><a href="/">Go back home</a></p>
+
+</body>
+</html>

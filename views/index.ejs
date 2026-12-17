@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Log In</title>
+</head>
+<body>
+  <main>
+      <section>
+        <h2>Messages</h2>
+        <% if (messages.length === 0) { %>
+          <p>No messages yet.</p>
+        <% } else { %>
+          <ul>
+            <% messages.forEach(({ message }) => { %>
+              <li><%= message %></li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </section>
+
+      <% if (locals.user) {%>
+        <h1>WELCOME BACK <%= user.username %></h1>
+
+        <div>
+          <p>Create a new message</p>
+          <form action="/messages" method="POST">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="a new message" type="text"></textarea>
+
+            <button type="submit">Submit</button>
+          </form>
+        </div>
+        
+        <div>
+          <h2>Become a membership to cool cool club</h2>
+          <p>link down below <italic>You need a special code to enter ;D</italic></p>
+          <a href="/cool-cool-club">Join CCC</a>
+        </div>
+
+        <a href="/sign-out">LOG OUT</a>
+      <% } else { %>
+      <h1>Hey hello there</h1>
+      <form action="/sign-in" method="POST">
+        <label for="username">Username</label>
+        <input id="username" name="username" placeholder="username" type="text" />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" />
+        <button type="submit">Log In</button>
+      </form>
+        <div>
+          If you don't have an account go <span><link><a href="/sign-up">sign-up here</a></span>
+        </div>
+    <%}%>
+  </main>
+</body>
+</html>

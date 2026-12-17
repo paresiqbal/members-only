@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cool Cool Club</title>
+</head>
+<body>
+  <% if (unlocked) { %>
+    <h1>Hey member!</h1>
+    <h2>Hey antek antek async</h2>
+     <section>
+        <h2>Messages</h2>
+        <% if (messages.length === 0) { %>
+          <p>No messages yet.</p>
+        <% } else { %>
+          <ul>
+           <% messages.forEach(({ message, username, created_at }) => { %>
+              <li><%= username %></li>
+              <li><%= message %></li>
+              <li><%= created_at%></li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </section>
+  <% } else { %>
+    <h1>Welcome to Cool Cool Club!</h1>
+
+    <form action="/cool-cool-club" method="POST">
+      <label for="secretCode">Enter your secret code:</label>
+      <input type="text" id="secretCode" name="secretCode" required>
+      <button type="submit">Enter</button>
+    </form>
+    <% if (error) { %>
+      <p style="color: red;"><%= error %></p>
+    <% } %>
+  <% } %>
+
+  <p><a href="/">Go back</a></p>
+</body>
+</html>
